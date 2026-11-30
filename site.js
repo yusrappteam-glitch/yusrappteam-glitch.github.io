@@ -571,3 +571,23 @@ window.addEventListener('scroll', onScroll, { passive: true });
 window.addEventListener('resize', onScroll);
 arcFrame(); onScroll();
 })();
+
+/* عدّاد الزيارات (29/11): رقم يراه صاحب يُسر وحده في قسم الإدارة، ولا يظهر هنا شيء.
+   لا كعكات ولا هوية: يُرسل «فُتحت الصفحة»، و«أول مرة اليوم لهذا المتصفح»، ولغة الصفحة. لا يُعدّ من المعاينات
+   ولا من المتصفحات الآلية، ومن فتح ?nocount مرة لا تُعدّ زياراته من هذا المتصفح بعدها. */
+(function () {
+  try {
+    if (navigator.webdriver || !/(^|\.)yusrapp\.net$/.test(location.hostname)) return;
+    var ls = null;
+    try { ls = window.localStorage; } catch (e) {}
+    if (ls && /[?&]nocount(=|&|$)/.test(location.search)) { try { ls.setItem('yusr_nc', '1'); } catch (e) {} }
+    try { if (ls && ls.getItem('yusr_nc')) return; } catch (e) {}
+    var day = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10); /* يوم الخادم: توقيت سوريا */
+    var first = true;
+    try { if (ls) { first = ls.getItem('yusr_vd') !== day; ls.setItem('yusr_vd', day); } } catch (e) {}
+    fetch('https://europe-west1-yusr-47563.cloudfunctions.net/funnel', {
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: { step: 'site', u: first, en: document.documentElement.lang === 'en' } })
+    }).catch(function () {});
+  } catch (e) {}
+})();
