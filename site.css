@@ -139,10 +139,14 @@ h1 span{display:block;white-space:nowrap;margin-top:.35rem;font-weight:800;font-
 /* 6 · الأمان */
 .safe{background:#06120e;color:#fff}
 .safe .pin{height:calc(var(--vh)*3.4)}
-.safe .stick{justify-content:center;padding:4rem 1.6rem 2rem;text-align:center}
+.safe .stick{justify-content:center;text-align:center}
 .safe .label{color:var(--gold)}
-.lines{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;gap:.55rem}
-.lines li{font:600 clamp(1.15rem,5.3vw,2.2rem)/1.5 "Alexandria","Plex",sans-serif;color:rgba(255,255,255,.2);transition:color .45s,transform .45s}
+/* 6/12 (محمد: «الكلام مقطوش»): على الشاشات القصيرة العريضة (لابتوب) كان العنوان والسطور الستة أطول من الشاشة، فيقصّ الإطار المثبَّت
+   السطر الأخير. الأحجام والفراغات تتبع ارتفاع الشاشة أيضاً؛ الجوال الطولي لا يتغير (العرض هو الأصغر هناك). */
+.safe .stick{padding:min(4rem,9vh) 1.6rem min(2rem,3vh)}
+.safe .h2{font-size:clamp(2rem,min(10.5vw,9.5vh),5.2rem)}
+.lines{list-style:none;margin:min(2.2rem,3vh) 0 0;padding:0;display:grid;gap:min(.55rem,1vh)}
+.lines li{font:600 clamp(1.05rem,min(5.3vw,3.9vh),2.2rem)/1.5 "Alexandria","Plex",sans-serif;color:rgba(255,255,255,.2);transition:color .45s,transform .45s}
 .lines li.on{color:#fff;transform:scale(1.04)}
 .lines li.on::before{content:"";display:inline-block;width:.5em;height:.5em;margin-inline-end:.5em;border-radius:50%;background:var(--brand);box-shadow:0 0 0 .22em rgba(18,146,112,.25);vertical-align:.08em}
 
@@ -442,7 +446,7 @@ html{background:#eef7f2}
 [dir=ltr] .big{font-size:clamp(2.1rem,10.6vw,9.4rem);letter-spacing:-.03em}
 [dir=ltr] .word{font-size:clamp(6rem,31vw,21rem);line-height:1.05;margin:-.1em 0 -.14em;padding:.1em .06em .18em;letter-spacing:-.04em}
 [dir=ltr] .end .h2{font-size:clamp(1.4rem,5.6vw,2.6rem)}
-[dir=ltr] .lines li{font-size:clamp(1.02rem,4.5vw,2rem)}
+[dir=ltr] .lines li{font-size:clamp(1rem,min(4.5vw,3.6vh),2rem)}
 [dir=ltr] .step b{line-height:1.2}
 [dir=ltr] .store small{direction:ltr}
 [dir=ltr] .offer b{text-align:left}
